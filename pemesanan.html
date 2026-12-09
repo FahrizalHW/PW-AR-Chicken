@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan dan Kontak | AR Fried Chicken</title>
+  <meta name="description" content="Pesan ayam goreng AR Fried Chicken lewat form, WhatsApp, atau GoFood. Lihat juga lokasi dan jam buka.">
+  <style>
+    :root {
+      --red: #b71c1c;
+      --red-dark: #811313;
+      --yellow: #ffdf32;
+      --cream: #fff3c4;
+      --text: #292929;
+      --muted: #666;
+      --border: #e2e2e2;
+      --white: #fff;
+      --max-width: 1180px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin-inline: auto; }
+    .site-header { background: var(--red); color: var(--white); }
+    .navbar { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .brand-mark { display: inline-grid; place-items: center; background: var(--yellow); color: var(--text); border-radius: 6px; padding: 5px 12px; font-wight: 900; }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .nav-links a { color: var(--white); text-decoration: none; font-weight: 700; padding: 9px 12px; border-radius: 5px; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--yellow); color: var(--text); }
+    .page-heading { background: var(--cream); padding: 28px 0; }
+    .page-heading h1 { color: var(--red); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 6px; }
+    .page-heading p { color: #4c4c4c; }
+    .section { padding: 46px 0 56px; }
+    .section h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin-bottom: 20px; }
+    .order-layout {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas: "form info" "form location";
+      column-gap: 64px; row-gap: 40px; align-items: start;
+    }
+    .order-info { grid-area: info; }
+    .order-form { grid-area: form; }
+    .order-location { grid-area: location; }
+    .form-group { margin-bottom: 14px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .form-control {
+      width: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid #cfcfcf; border-radius: 4px;
+      background: var(--white); color: var(--text); font: inherit;
+    }
+    .form-control::placeholder { color: #757575; opacity: 1; }
+    select.form-control:invalid { color: #757575; }
+    select.form-control option { color: var(--text); }
+    textarea.form-control { min-height: 150px; resize: vertical; }
+    .form-control:focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 11px 18px; border-radius: 6px;
+      text-decoration: none; font: inherit; font-weight: 800; border: 2px solid transparent; cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-yellow { background: var(--yellow); color: var(--text); }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-block { width: 100%; min-height: 56px; margin-top: 10px; }
+    .form-note { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+    .info-box { border: 1px solid var(--border); border-radius: 4px; background: var(--white); padding: 26px 24px; }
+    .info-box ol { padding-left: 22px; line-height: 1.9; }
+    .info-box p + p { margin-top: 14px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .button-row .btn { flex: 1; }
+    .site-footer { background: var(--red-dark); color: var(--white); padding: 34px 0 18px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .site-footer h3 { color: var(--yellow); margin-bottom: 8px; }
+    .site-footer p { overflow-wrap: anywhere; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.25); margin-top: 24px; padding-top: 14px; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .navbar { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      .nav-links { width: 100%; gap: 4px; }
+      .nav-links a { padding: 8px 9px; font-size: .9rem; }
+      .section { padding: 28px 0 40px; }
+      .section h2 { font-size: 1.2rem; margin-bottom: 12px; }
+      .order-layout { grid-template-columns: 1fr; grid-template-areas: "info" "form" "location"; row-gap: 28px; }
+      .info-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+      .info-box { padding: 14px 12px; }
+      .info-box ol { line-height: 1.7; }
+      .button-row { flex-direction: column; gap: 14px; margin-top: 18px; }
+      .button-row .btn { width: 100%; min-height: 54px; flex: none; }
+      .form-control { min-height: 44px; padding: 10px 12px; }
+      textarea.form-control { min-height: 100px; }
+      .btn-block { min-height: 44px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+     <nav class="navbar container" aria-label="Navigasi utama">
+         <a class="brand" href="index.html"><span class="brand-mark">AR</span><span>Fried Chicken</span></a>
+         <div class="nav-links">
+           <a href="index.html">Beranda</a>
+           <a href="menu.html">Menu dan Harga</a>
+           <a href="pemesanan.html" aria-current="page">Pemesanan dan Kontak</a>
+         </div>
+     </nav>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <div class="container">
+        <h1>Pemesanan dan Kontak</h1>
+        <p>Pesan lewat form, WhatsApp, atau GoFood</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="order-layout">
+
+        <div class="order-info">
+          <h2 class="info-title">Cara pembelian</h2>
+          <div class="info-box">
+            <ol>
+              <li>Datang langsung ke lokasi</li>
+              <li>Pesan lewat WhatsApp</li>
+              <li>Pesan lewat GoFood</li>
+            </ol>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+            <a class="btn btn-red" href="https://gofood.co.id/" target="_blank" rel="noopener">Pesan via GoFood</a>
+          </div>
+        </div>
+
+        <div class="order-form">
+          <h2>Form pemesanan</h2>
+          <form id="order-form" action="#" method="post">
+            <div class="form-group">
+              <label class="sr-only" for="nama">Nama</label>
+              <input class="form-control" type="text" id="nama" name="nama" placeholder="Nama" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="whatsapp">Nomor WhatsApp</label>
+              <input class="form-control" type="tel" id="whatsapp" name="whatsapp" placeholder="Nomor WhatsApp" inputmode="tel" autocomplete="tel" pattern="[0-9+\s\-]{9,16}" title="Masukkan nomor WhatsApp yang valid, contoh: 08123456789" required>
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="menu">Pilih menu</label>
+              <select class="form-control" id="menu" name="menu" required>
+                <option value="" disabled selected>Pilih menu</option>
+                <optgroup label="Daftar Menu">
+                  <option>Ayam Crispy — Rp8.000</option>
+                  <option>Ayam Crispy + Nasi — Rp12.000</option>
+                  <option>Ayam Geprek — Rp11.000</option>
+                  <option>Ayam Geprek + Nasi — Rp15.000</option>
+                  <option>Ayam Saus Kocak — Rp11.000</option>
+                  <option>Ayam Saus Kocak + Nasi — Rp15.000</option>
+                </optgroup>
+                <optgroup label="Paket Hemat">
+                  <option>Paket Crispy — Rp15.000</option>
+                  <option>Paket Geprek — Rp18.000</option>
+                  <option>Paket Saus Kocak — Rp18.000</option>
+                </optgroup>
+                <optgroup label="Extra Sambal">
+                  <option>Extra Sambal Bawang — Rp3.000</option>
+                  <option>Extra Saus Kocak — Rp3.000</option>
+                  <option>Extra Saus Keju — Rp3.000</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="jumlah">Jumlah</label>
+              <input class="form-control" type="number" id="jumlah" name="jumlah" placeholder="Jumlah" min="1" max="100" inputmode="numeric" required>
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="catatan">Catatan</label>
+              <textarea class="form-control" id="catatan" name="catatan" placeholder="Catatan (misalnya level pedas)"></textarea>
+            </div>
+            <button class="btn btn-yellow btn-block" type="submit">Kirim pesanan ke WhatsApp</button>
+            <p class="form-note">Data pesanan diteruskan ke WhatsApp penjual</p>
+          </form>
+        </div>
+
+        <div class="order-location">
+          <h2>Lokasi dan jam buka</h2>
+          <div class="info-box">
+            <p>Batu 8 Atas, seberang Mixue,<br>depan Laundrygate.</p>
+            <p>Jam buka: sekitar jam 11–12 siang sampai habis</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <section><h3>Alamat</h3><p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p></section>
+      <section><h3>Jam Buka</h3><p>Sekitar pukul 11.00–12.00 siang sampai habis.</p></section>
+      <section><h3>WhatsApp</h3><p><a href="https://wa.me/6282210298981" target="_blank" rel="noopener">0822 1029 8981</a><br><a href="https://wa.me/6283112025462" target="_blank" rel="noopener">0831 1202 5462</a></p></section>
+    </div>
+    <div class="copyright container">© AR Fried Chicken — Website proyek PjBL.</div>
+  </footer>
+
+  <script>
+        var WA_NUMBER = '6282210298981';
+
+        document.getElementById('order-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var f = e.target.elements;
+            var catatan = f.catatan.value.trim();
+            var pesan = [
+                'Halo AR Fried Chicken, saya ingin memesan:',
+                '',
+                'Nama: ' + f.nama.value.trim(),
+                'Nomor WhatsApp: ' + f.whatsapp.value.trim(),
+                'Menu: ' + f.menu.value,
+                'Jumlah: ' + f.jumlah.value,
+                'Catatan: ' + (catatan || '-')
+            ].join('\n');
+            window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
+        });
+    </script>
+</body>
+</html>
