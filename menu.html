@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu dan Harga | AR Fried Chicken</title>
+    <meta name="description" content="Lihat daftar menu, paket hemat, dan extra sambal AR Fried Chicken.">
+    <style>
+        :root {
+            --red: #b71c1c;
+            --red-dark: #811313;
+            --yellow: #ffdf32;
+            --cream: #fff3c4;
+            --text: #292929;
+            --muted: #666;
+            --border: #e2e2e2;
+            --white: #fff;
+            --max-width: 1180px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        .container { width: min(var(--max-width), calc(100% - 40px)); margin-inline: auto; }
+        .site-header { background: var(--red); color: var(--white); }
+        .navbar { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+        .brand-mark { display: inline-grid; place-items: center; background: var(--yellow); color: var(--text); border-radius: 6px; padding: 5px 12px; font-weight: 900; }
+        .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 700; padding: 9px 12px; border-radius: 5px; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--yellow); color: var(--text); }
+        .page-heading { background: var(--cream); padding: 28px 0; }
+        .page-heading h1 { color: var(--red); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 6px; }
+        .page-heading p { color: #4c4c4c; }
+        .section { padding: 34px 0; }
+        .section h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 8px; }
+        .section-intro { color: var(--muted); margin-bottom: 20px; }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+        .filter-label { background: var(--red); color: white; border-radius: 4px; padding: 7px 12px; font-size: .9rem; font-weight: 700; }
+        .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .menu-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); box-shadow: 0 3px 12px rgba(0,0,0,.045); }
+        .food-art { min-height: 135px; display: grid; place-items: center; background: linear-gradient(135deg, #fff0b0, #f7d6a0); color: var(--red); font-size: 3rem; }
+        .menu-card-body { padding: 14px; }
+        .menu-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+        .price { color: var(--red); font-weight: 800; }
+        .description { color: var(--muted); font-size: .9rem; margin-top: 5px; }
+        .package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .package-card { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .package-icon { min-width: 92px; display: grid; place-items: center; background: #fff0b0; font-size: 2.2rem; }
+        .package-card .menu-card-body { flex: 1; }
+        .sambal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .sambal-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; text-align: center; background: #fffaf0; }
+        .sambal-icon { font-size: 2rem; margin-bottom: 5px; }
+        .order-banner { background: var(--red); color: var(--white); padding: 28px 0; }
+        .order-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .order-inner h2 { margin: 0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 18px; border-radius: 6px; text-decoration: none; font-weight: 800; border: 2px solid transparent; }
+        .btn-yellow { background: var(--yellow); color: var(--text); }
+        .btn-outline { border-color: #fff; color: #fff; }
+        .site-footer { background: var(--red-dark); color: var(--white); padding: 34px 0 18px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .site-footer h3 { color: var(--yellow); margin-bottom: 8px; }
+        .site-footer p { overflow-wrap: anywhere; }
+        .copyright { border-top: 1px solid rgba(255,255,255,.25); margin-top: 24px; padding-top: 14px; font-size: .9rem; }
+        @media (max-width: 760px) {
+            .container { width: min(100% - 28px, var(--max-width)); }
+            .navbar { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+            .nav-links { width: 100%; gap: 4px; }
+            .nav-links a { padding: 8px 9px; font-size: .9rem; }
+            .menu-grid, .package-grid, .sambal-grid { grid-template-columns: 1fr; gap: 14px; }
+            .package-icon { min-width: 82px; }
+            .order-inner { align-items: flex-start; flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Navigasi utama">
+            <a class="brand" href="index.html"><span class="brand-mark">AR</span><span>Fried Chicken</span></a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="menu.html" aria-current="page">Menu dan Harga</a>
+                <a href="pemesanan.html">Pemesanan dan Kontak</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <div class="container">
+                <h1>Menu dan Harga</h1>
+                <p>Pilihan ayam crispy, geprek, saus kocak, paket hemat, dan extra sambal.</p>
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2>Daftar Menu</h2>
+            <p class="section-intro">Harga mengikuti banner menu yang diberikan untuk proyek. Konfirmasikan kembali kepada pemilik usaha.</p>
+            <div class="filters"><span class="filter-label">Semua Menu</span><span class="filter-label">Ayam Crispy</span><span class="filter-label">Ayam Geprek</span><span class="filter-label">Saus Kocak</span></div>
+            <div class="menu-grid">
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🍗</div><div class="menu-card-body"><h3>Ayam Crispy</h3><p class="price">Rp8.000</p></div></article>
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🍗 🍚</div><div class="menu-card-body"><h3>Ayam Crispy + Nasi</h3><p class="price">Rp12.000</p></div></article>
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🌶️ 🍗</div><div class="menu-card-body"><h3>Ayam Geprek</h3><p class="price">Rp11.000</p></div></article>
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🌶️ 🍗 🍚</div><div class="menu-card-body"><h3>Ayam Geprek + Nasi</h3><p class="price">Rp15.000</p></div></article>
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🍗</div><div class="menu-card-body"><h3>Ayam Saus Kocak</h3><p class="price">Rp11.000</p></div></article>
+                <article class="menu-card"><div class="food-art" aria-hidden="true">🍗 🍚</div><div class="menu-card-body"><h3>Ayam Saus Kocak + Nasi</h3><p class="price">Rp15.000</p></div></article>
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2>Paket Hemat</h2>
+            <p class="section-intro">Paket ayam, nasi, dan sirup oren.</p>
+            <div class="package-grid">
+                <article class="package-card"><div class="package-icon" aria-hidden="true">🍗</div><div class="menu-card-body"><h3>Paket Crispy</h3><p class="description">Ayam crispy + nasi + sirup oren</p><p class="price">Rp15.000</p></div></article>
+                <article class="package-card"><div class="package-icon" aria-hidden="true">🌶️</div><div class="menu-card-body"><h3>Paket Geprek</h3><p class="description">Ayam geprek + nasi + sirup oren</p><p class="price">Rp18.000</p></div></article>
+                <article class="package-card"><div class="package-icon" aria-hidden="true">🥤</div><div class="menu-card-body"><h3>Paket Saus Kocak</h3><p class="description">Ayam saus kocak + nasi + sirup oren</p><p class="price">Rp18.000</p></div></article>
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2>Extra Sambal — Rp3.000</h2>
+            <p class="section-intro">Tambahan sambal untuk melengkapi menu pilihanmu.</p>
+            <div class="sambal-grid">
+                <article class="sambal-card"><div class="sambal-icon" aria-hidden="true">🌶️</div><h3>Sambal Bawang</h3></article>
+                <article class="sambal-card"><div class="sambal-icon" aria-hidden="true">🥣</div><h3>Saus Kocak</h3></article>
+                <article class="sambal-card"><div class="sambal-icon" aria-hidden="true">🧀</div><h3>Saus Keju</h3></article>
+            </div>
+        </section>
+
+        <section class="order-banner">
+            <div class="order-inner container">
+                <h2>Mau pesan sekarang?</h2>
+                <div class="button-row">
+                    <a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+                    <a class="btn btn-outline" href="pemesanan.html">Info Pemesanan</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid container">
+            <section><h3>Alamat</h3><p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p></section>
+            <section><h3>Jam Buka</h3><p>Sekitar pukul 11.00–12.00 siang sampai habis.</p></section>
+            <section><h3>WhatsApp</h3><p><a href="https://wa.me/6282210298981" target="_blank" rel="noopener">0822 1029 8981</a><br><a href="https://wa.me/6283112025462" target="_blank" rel="noopener">0831 1202 5462</a></p></section>
+        </div>
+        <div class="copyright container">© AR Fried Chicken — Website proyek PjBL.</div>
+    </footer>
+</body>
+</html>
