@@ -3,9 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pesan lewat form atau WhatsApp, lihat lokasi dan jam buka.">
+  <meta name="description" content="Pesan lewat form, WhatsApp, atau GoFood. Lihat lokasi dan jam buka.">
   <title>Pemesanan dan Kontak | AR Fried Chicken</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Penyesuaian khusus halaman pemesanan agar sesuai wireframe */
+    .pesan { grid-template-areas: "form cara" "form lokasi"; }
+    .pesan-cara { grid-area: cara; }
+    .pesan-form { grid-area: form; }
+    .pesan-lokasi { grid-area: lokasi; }
+    .pesan .actions .btn { flex: 1; }
+    .btn-red { background: #b71c1c; color: #fff; }
+    .btn-full { display: block; width: 100%; }
+    #tambah { margin-bottom: 14px; }
+    select:invalid { color: #757575; }
+    select option { color: #292929; }
+    .note { color: #666; font-size: .9rem; margin-top: 10px; }
+    .box p + p { margin-top: 12px; }
+    @media (max-width: 760px) {
+      .pesan { grid-template-areas: "cara" "form" "lokasi"; }
+      .pesan-cara > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .pesan .actions { flex-direction: column; align-items: stretch; }
+      .pesan .actions .btn { flex: none; }
+      #tambah { display: block; width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -27,45 +49,69 @@
       </div>
     </section>
 
-    <section class="section container">
-      <div class="order-layout">
-
-        <div class="order-info">
-          <h2 class="info-title">Cara pembelian</h2>
-          <div class="info-box">
-            <ol>
-              <li>Datang langsung ke lokasi</li>
-              <li>Pesan lewat WhatsApp</li>
-              <li>Pesan lewat GoFood</li>
-            </ol>
-          </div>
-          <div class="button-row">
-            <a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener">Pesan via WhatsApp</a>
-            <a class="btn btn-red" href="https://gofood.link/a/UbvhQ3L" target="_blank" rel="noopener">Pesan via GoFood</a>
-          </div>
-          <button class="btn" type="button" id="tambah">+ Tambah menu</button>
-          <p class="total">Total: <span id="total">Rp0</span></p>
-          <label for="catatan">Catatan</label>
-          <textarea id="catatan" rows="3" placeholder="Misalnya level pedas"></textarea>
-          <button class="btn btn-yellow" type="submit">Kirim pesanan ke WhatsApp</button>
-          <p>Pesanan dikirim ke 0822 1029 8981.</p>
-        </form>
-      </section>
-
-      <section>
-        <h2>Cara Pembelian</h2>
+    <div class="section container two-col pesan">
+      <section class="pesan-cara">
+        <h2>Cara pembelian</h2>
         <div class="box">
           <ol>
             <li>Datang langsung ke lokasi</li>
             <li>Pesan lewat WhatsApp</li>
             <li>Pesan lewat GoFood</li>
           </ol>
-          <div class="actions"><a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a><a class="btn" href="https://gofood.link/a/UbvhQ3L" target="_blank" rel="noopener noreferrer">Pesan via GoFood</a></div>
         </div>
-        <h2>Lokasi dan Jam Buka</h2>
+        <div class="actions">
+          <a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+          <a class="btn btn-red" href="https://gofood.link/a/UbvhQ3L" target="_blank" rel="noopener noreferrer">Pesan via GoFood</a>
+        </div>
+      </section>
+
+      <section class="pesan-form">
+        <h2>Form pemesanan</h2>
+        <form id="form-pesanan">
+          <input type="text" id="nama" name="nama" placeholder="Nama" aria-label="Nama" required>
+          <input type="tel" id="telepon" name="telepon" placeholder="Nomor WhatsApp" aria-label="Nomor WhatsApp" required>
+          <div id="daftar-menu">
+            <div class="item-menu">
+              <label for="menu-1">Menu 1</label>
+              <div class="row">
+                <select id="menu-1" name="menu" required>
+                  <option value="" data-harga="0" disabled selected>Pilihan menu</option>
+                  <optgroup label="Ayam">
+                    <option value="Ayam Crispy" data-harga="8000">Ayam Crispy (Rp8.000)</option>
+                    <option value="Ayam Crispy + Nasi" data-harga="12000">Ayam Crispy + Nasi (Rp12.000)</option>
+                    <option value="Ayam Geprek" data-harga="11000">Ayam Geprek (Rp11.000)</option>
+                    <option value="Ayam Geprek + Nasi" data-harga="15000">Ayam Geprek + Nasi (Rp15.000)</option>
+                    <option value="Ayam Saus Kocak" data-harga="11000">Ayam Saus Kocak (Rp11.000)</option>
+                    <option value="Ayam Saus Kocak + Nasi" data-harga="15000">Ayam Saus Kocak + Nasi (Rp15.000)</option>
+                  </optgroup>
+                  <optgroup label="Paket (Ayam + Nasi + Sirup Oren)">
+                    <option value="Paket Crispy" data-harga="15000">Paket Crispy (Rp15.000)</option>
+                    <option value="Paket Geprek" data-harga="18000">Paket Geprek (Rp18.000)</option>
+                    <option value="Paket Saus Kocak" data-harga="18000">Paket Saus Kocak (Rp18.000)</option>
+                  </optgroup>
+                  <optgroup label="Extra Sambal">
+                    <option value="Sambal Bawang" data-harga="3000">Sambal Bawang (Rp3.000)</option>
+                    <option value="Saus Kocak" data-harga="3000">Saus Kocak (Rp3.000)</option>
+                    <option value="Saus Keju" data-harga="3000">Saus Keju (Rp3.000)</option>
+                  </optgroup>
+                </select>
+                <input type="number" id="jumlah-1" name="jumlah" placeholder="Jumlah" aria-label="Jumlah" min="1" required>
+                <button class="btn hapus" type="button" aria-label="Hapus menu 1">X</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn" type="button" id="tambah">+ Tambah menu</button>
+          <textarea id="catatan" rows="4" placeholder="Catatan (misalnya level pedas)" aria-label="Catatan"></textarea>
+          <button class="btn btn-yellow btn-full" type="submit">Kirim pesanan ke WhatsApp</button>
+          <p class="note">Data pesanan diteruskan ke WhatsApp penjual<br>(nomor penerima: 0822 1029 8981)</p>
+        </form>
+      </section>
+
+      <section class="pesan-lokasi">
+        <h2>Lokasi dan jam buka</h2>
         <div class="box">
           <p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p>
-          <p>Buka sekitar pukul 11.00–12.00 siang sampai habis.</p>
+          <p>Jam buka: Sekitar pukul 11.00–12.00 siang sampai habis.</p>
         </div>
       </section>
     </div>
@@ -82,9 +128,11 @@
   </footer>
 
   <script>
+    const MAKS_MENU = 6;
     const form = document.getElementById('form-pesanan');
     const daftar = document.getElementById('daftar-menu');
-    const contohBaris = daftar.querySelector('.row').cloneNode(true);
+    const tombolTambah = document.getElementById('tambah');
+    const contohBaris = daftar.querySelector('.item-menu').cloneNode(true);
 
     function rupiah(angka) {
       return 'Rp' + angka.toLocaleString('id-ID');
@@ -92,36 +140,53 @@
 
     function hitungTotal() {
       let total = 0;
-      daftar.querySelectorAll('.row').forEach(function (baris) {
-        const menu = baris.querySelector('select');
+      daftar.querySelectorAll('.item-menu').forEach(function (item) {
+        const menu = item.querySelector('select');
         const harga = Number(menu.options[menu.selectedIndex].dataset.harga || 0);
-        total += harga * Number(baris.querySelector('input').value);
+        const jumlah = Math.max(0, Number(item.querySelector('input').value) || 0);
+        total += harga * jumlah;
       });
-      document.getElementById('total').textContent = rupiah(total);
       return total;
     }
 
-    document.getElementById('tambah').addEventListener('click', function () {
+    function beriNomor() {
+      const semua = daftar.querySelectorAll('.item-menu');
+      semua.forEach(function (item, i) {
+        const n = i + 1;
+        const menu = item.querySelector('select');
+        const label = item.querySelector('label');
+        menu.id = 'menu-' + n;
+        item.querySelector('input').id = 'jumlah-' + n;
+        label.textContent = 'Menu ' + n;
+        label.setAttribute('for', menu.id);
+        item.querySelector('.hapus').setAttribute('aria-label', 'Hapus menu ' + n);
+      });
+      tombolTambah.hidden = semua.length >= MAKS_MENU;
+    }
+
+    tombolTambah.addEventListener('click', function () {
+      if (daftar.children.length >= MAKS_MENU) return;
       daftar.appendChild(contohBaris.cloneNode(true));
+      beriNomor();
+      daftar.lastElementChild.querySelector('select').focus();
     });
 
     daftar.addEventListener('click', function (e) {
-      if (!e.target.classList.contains('hapus')) return;
-      // minimal harus ada satu baris
+      const tombol = e.target.closest('.hapus');
+      if (!tombol) return;
+      const item = tombol.closest('.item-menu');
       if (daftar.children.length > 1) {
-        e.target.parentElement.remove();
+        item.remove();
       } else {
-        daftar.replaceChildren(contohBaris.cloneNode(true));
+        item.replaceWith(contohBaris.cloneNode(true));
       }
-      hitungTotal();
+      beriNomor();
     });
-
-    daftar.addEventListener('input', hitungTotal);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      const pesanan = Array.from(daftar.children).map(function (baris, i) {
-        return (i + 1) + '. ' + baris.querySelector('select').value + ' x' + baris.querySelector('input').value;
+      const pesanan = Array.from(daftar.children).map(function (item, i) {
+        return (i + 1) + '. ' + item.querySelector('select').value + ' x' + item.querySelector('input').value;
       });
       const pesan = [
         'Halo AR Fried Chicken, saya ingin memesan:',
