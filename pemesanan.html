@@ -3,291 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pesan lewat form atau WhatsApp, lihat lokasi dan jam buka.">
   <title>Pemesanan dan Kontak | AR Fried Chicken</title>
-  <meta name="description" content="Pesan ayam goreng AR Fried Chicken lewat form, WhatsApp, atau GoFood. Lihat juga lokasi dan jam buka.">
-  <style>
-    :root {
-      --red: #b71c1c;
-      --red-dark: #811313;
-      --yellow: #ffdf32;
-      --cream: #fff3c4;
-      --text: #292929;
-      --muted: #666;
-      --border: #e2e2e2;
-      --white: #fff;
-      --max-width: 1180px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-    .container { width: min(var(--max-width), calc(100% - 40px)); margin-inline: auto; }
-    .site-header { background: var(--red); color: var(--white); }
-    .navbar { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
-    .brand-mark { display: inline-grid; place-items: center; background: var(--yellow); color: var(--text); border-radius: 6px; padding: 5px 12px; font-weight: 900; }
-    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .nav-links a { color: var(--white); text-decoration: none; font-weight: 700; padding: 9px 12px; border-radius: 5px; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--yellow); color: var(--text); }
-    .page-heading { background: var(--cream); padding: 28px 0; }
-    .page-heading h1 { color: var(--red); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: 6px; }
-    .page-heading p { color: #4c4c4c; }
-    .section { padding: 46px 0 56px; }
-    .section h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin-bottom: 20px; }
-    .order-layout {
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      grid-template-areas: "form info" "form location";
-      column-gap: 64px; row-gap: 40px; align-items: start;
-    }
-    .order-info { grid-area: info; }
-    .order-form { grid-area: form; }
-    .order-location { grid-area: location; }
-    .form-group { margin-bottom: 14px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .form-control {
-      width: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid #cfcfcf; border-radius: 4px;
-      background: var(--white); color: var(--text); font: inherit;
-    }
-    .form-control::placeholder { color: #757575; opacity: 1; }
-    select.form-control:invalid { color: #757575; }
-    select.form-control option { color: var(--text); }
-    textarea.form-control { min-height: 150px; resize: vertical; }
-    .form-control:focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; padding: 11px 18px; border-radius: 6px;
-      text-decoration: none; font: inherit; font-weight: 800; border: 2px solid transparent; cursor: pointer;
-      transition: transform .15s ease, opacity .15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-yellow { background: var(--yellow); color: var(--text); }
-    .btn-red { background: var(--red); color: var(--white); }
-    .menu-label { font-weight: 800; margin: 8px 0; }
-    .menu-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 60px; gap: 14px; margin-bottom: 14px; }
-    .btn-remove {
-      min-height: 56px; border: 1px solid #cfcfcf; border-radius: 4px; background: var(--white);
-      color: var(--red); font: inherit; font-weight: 800; cursor: pointer;
-    }
-    .btn-remove:hover { border-color: var(--red); }
-    .btn-outline { border-color: var(--red); color: var(--red); background: transparent; }
-    .btn-add { min-width: 235px; margin-bottom: 14px; background: var(--white); }
-    .btn-disabled { opacity: .6; cursor: not-allowed; }
-    .btn-disabled:hover { transform: none; }
-    .btn-block { width: 100%; min-height: 56px; margin-top: 10px; }
-    .form-note { color: var(--muted); font-size: .9rem; margin-top: 12px; }
-    .info-box { border: 1px solid var(--border); border-radius: 4px; background: var(--white); padding: 26px 24px; }
-    .info-box ol { padding-left: 22px; line-height: 1.9; }
-    .info-box p + p { margin-top: 14px; }
-    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-    .button-row .btn { flex: 1; }
-    .site-footer { background: var(--red-dark); color: var(--white); padding: 34px 0 18px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .site-footer h3 { color: var(--yellow); margin-bottom: 8px; }
-    .site-footer p { overflow-wrap: anywhere; }
-    .copyright { border-top: 1px solid rgba(255,255,255,.25); margin-top: 24px; padding-top: 14px; font-size: .9rem; }
-    @media (max-width: 760px) {
-      .container { width: min(100% - 28px, var(--max-width)); }
-      .navbar { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
-      .nav-links { width: 100%; gap: 4px; }
-      .nav-links a { padding: 8px 9px; font-size: .9rem; }
-      .section { padding: 28px 0 40px; }
-      .section h2 { font-size: 1.2rem; margin-bottom: 12px; }
-      .order-layout { grid-template-columns: 1fr; grid-template-areas: "info" "form" "location"; row-gap: 28px; }
-      .info-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-      .info-box { padding: 14px 12px; }
-      .info-box ol { line-height: 1.7; }
-      .button-row { flex-direction: column; gap: 14px; margin-top: 18px; }
-      .button-row .btn { width: 100%; min-height: 54px; flex: none; }
-      .form-control { min-height: 44px; padding: 10px 12px; }
-      textarea.form-control { min-height: 100px; }
-      .menu-label { font-size: .9rem; margin: 4px 0 6px; }
-      .menu-row { grid-template-columns: minmax(0, 1fr) 84px 44px; gap: 8px; margin-bottom: 10px; }
-      .btn-remove { min-height: 44px; }
-      .btn-add { width: 100%; min-width: 0; min-height: 44px; }
-      .btn-block { min-height: 44px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 20px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-     <nav class="navbar container" aria-label="Navigasi utama">
-         <a class="brand" href="index.html"><span class="brand-mark">AR</span><span>Fried Chicken</span></a>
-         <div class="nav-links">
-           <a href="index.html">Beranda</a>
-           <a href="menu.html">Menu dan Harga</a>
-           <a href="pemesanan.html" aria-current="page">Pemesanan dan Kontak</a>
-         </div>
-     </nav>
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html"><span>AR</span> Fried Chicken</a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Menu dan Harga</a>
+        <a href="pemesanan.html" aria-current="page">Pemesanan dan Kontak</a>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <section class="page-heading">
+    <section class="cream">
       <div class="container">
         <h1>Pemesanan dan Kontak</h1>
-        <p>Pesan lewat form, WhatsApp, atau GoFood</p>
+        <p>Pesan lewat form, WhatsApp, atau GoFood.</p>
       </div>
     </section>
 
-    <section class="section container">
-      <div class="order-layout">
-
-        <div class="order-info">
-          <h2 class="info-title">Cara pembelian</h2>
-          <div class="info-box">
-            <ol>
-              <li>Datang langsung ke lokasi</li>
-              <li>Pesan lewat WhatsApp</li>
-              <li>Pesan lewat GoFood</li>
-            </ol>
+    <div class="section two-col container">
+      <section>
+        <h2>Form Pemesanan</h2>
+        <form id="form-pesanan">
+          <label for="nama">Nama</label>
+          <input id="nama" autocomplete="name" pattern=".*\S.*" required>
+          <label for="telepon">Nomor WhatsApp</label>
+          <input id="telepon" type="tel" autocomplete="tel" placeholder="08123456789" pattern="[0-9+ ]{9,16}" required>
+          <label>Pesanan (menu dan jumlah)</label>
+          <div id="daftar-menu">
+            <div class="row">
+              <select aria-label="Pilih menu" required>
+                <option value="">Pilih menu</option>
+                <optgroup label="Ayam">
+                  <option value="Ayam Crispy" data-harga="8000">Ayam Crispy - Rp8.000</option>
+                  <option value="Ayam Crispy + Nasi" data-harga="12000">Ayam Crispy + Nasi - Rp12.000</option>
+                  <option value="Ayam Geprek" data-harga="11000">Ayam Geprek - Rp11.000</option>
+                  <option value="Ayam Geprek + Nasi" data-harga="15000">Ayam Geprek + Nasi - Rp15.000</option>
+                  <option value="Ayam Saus Kocak" data-harga="11000">Ayam Saus Kocak - Rp11.000</option>
+                  <option value="Ayam Saus Kocak + Nasi" data-harga="15000">Ayam Saus Kocak + Nasi - Rp15.000</option>
+                </optgroup>
+                <optgroup label="Paket">
+                  <option value="Paket Crispy" data-harga="15000">Paket Crispy - Rp15.000</option>
+                  <option value="Paket Geprek" data-harga="18000">Paket Geprek - Rp18.000</option>
+                  <option value="Paket Saus Kocak" data-harga="18000">Paket Saus Kocak - Rp18.000</option>
+                </optgroup>
+                <optgroup label="Extra Sambal">
+                  <option value="Extra Sambal Bawang" data-harga="3000">Extra Sambal Bawang - Rp3.000</option>
+                  <option value="Extra Saus Kocak" data-harga="3000">Extra Saus Kocak - Rp3.000</option>
+                  <option value="Extra Saus Keju" data-harga="3000">Extra Saus Keju - Rp3.000</option>
+                </optgroup>
+              </select>
+              <input type="number" aria-label="Jumlah" min="1" max="100" value="1" required>
+              <button class="btn hapus" type="button" aria-label="Hapus menu">X</button>
+            </div>
           </div>
-          <div class="button-row">
-            <a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener">Pesan via WhatsApp</a>
-            <span class="btn btn-red btn-disabled" aria-disabled="true">Pesan via GoFood</span>
-          </div>
-        </div>
+          <button class="btn" type="button" id="tambah">+ Tambah menu</button>
+          <p class="total">Total: <span id="total">Rp0</span></p>
+          <label for="catatan">Catatan</label>
+          <textarea id="catatan" rows="3" placeholder="Misalnya level pedas"></textarea>
+          <button class="btn btn-yellow" type="submit">Kirim pesanan ke WhatsApp</button>
+          <p>Pesanan dikirim ke 0822 1029 8981.</p>
+        </form>
+      </section>
 
-        <div class="order-form">
-          <h2>Form pemesanan</h2>
-          <form id="order-form" action="#" method="post">
-            <div class="form-group">
-              <label class="sr-only" for="nama">Nama</label>
-              <input class="form-control" type="text" id="nama" name="nama" placeholder="Nama" autocomplete="name" required>
-            </div>
-            <div class="form-group">
-              <label class="sr-only" for="whatsapp">Nomor WhatsApp</label>
-              <input class="form-control" type="tel" id="whatsapp" name="whatsapp" placeholder="Nomor WhatsApp" inputmode="tel" autocomplete="tel" pattern="[0-9+\s\-]{9,16}" title="Masukkan nomor WhatsApp yang valid, contoh: 08123456789" required>
-            </div>
-            <div id="menu-rows">
-              <div class="menu-item">
-                <p class="menu-label">Menu 1</p>
-                <div class="menu-row">
-                  <label class="sr-only" for="menu-1">Pilihan menu</label>
-                  <select class="form-control" id="menu-1" name="menu" required>
-                    <option value="" disabled selected>Pilihan menu</option>
-                    <optgroup label="Daftar Menu">
-                      <option>Ayam Crispy — Rp8.000</option>
-                      <option>Ayam Crispy + Nasi — Rp12.000</option>
-                      <option>Ayam Geprek — Rp11.000</option>
-                      <option>Ayam Geprek + Nasi — Rp15.000</option>
-                      <option>Ayam Saus Kocak — Rp11.000</option>
-                      <option>Ayam Saus Kocak + Nasi — Rp15.000</option>
-                    </optgroup>
-                    <optgroup label="Paket Hemat">
-                      <option>Paket Crispy — Rp15.000</option>
-                      <option>Paket Geprek — Rp18.000</option>
-                      <option>Paket Saus Kocak — Rp18.000</option>
-                    </optgroup>
-                    <optgroup label="Extra Sambal">
-                      <option>Extra Sambal Bawang — Rp3.000</option>
-                      <option>Extra Saus Kocak — Rp3.000</option>
-                      <option>Extra Saus Keju — Rp3.000</option>
-                    </optgroup>
-                  </select>
-                  <label class="sr-only" for="jumlah-1">Jumlah</label>
-                  <input class="form-control" type="number" id="jumlah-1" name="jumlah" placeholder="Jumlah" min="1" max="100" inputmode="numeric" required>
-                  <button class="btn-remove" type="button" aria-label="Hapus menu 1">X</button>
-                </div>
-              </div>
-            </div>
-            <button class="btn btn-outline btn-add" type="button" id="add-menu">+ Tambah menu</button>
-            <div class="form-group">
-              <label class="sr-only" for="catatan">Catatan</label>
-              <textarea class="form-control" id="catatan" name="catatan" placeholder="Catatan (misalnya level pedas)"></textarea>
-            </div>
-            <button class="btn btn-yellow btn-block" type="submit">Kirim pesanan ke WhatsApp</button>
-            <p class="form-note">Data pesanan diteruskan ke WhatsApp penjual<br>(nomor penerima: 0822 1029 8981)</p>
-          </form>
+      <section>
+        <h2>Cara Pembelian</h2>
+        <div class="box">
+          <ol>
+            <li>Datang langsung ke lokasi</li>
+            <li>Pesan lewat WhatsApp</li>
+            <li>Pesan lewat GoFood</li>
+          </ol>
+          <div class="actions"><a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a><a class="btn" href="https://gofood.link/a/UbvhQ3L" target="_blank" rel="noopener noreferrer">Pesan via GoFood</a></div>
         </div>
-
-        <div class="order-location">
-          <h2>Lokasi dan jam buka</h2>
-          <div class="info-box">
-            <p>Batu 8 Atas, seberang Mixue,<br>depan Laundrygate.</p>
-            <p>Jam buka: sekitar jam 11–12 siang sampai habis</p>
-          </div>
+        <h2>Lokasi dan Jam Buka</h2>
+        <div class="box">
+          <p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p>
+          <p>Buka sekitar pukul 11.00–12.00 siang sampai habis.</p>
         </div>
-        
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-grid container">
+    <div class="grid container">
       <section><h3>Alamat</h3><p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p></section>
       <section><h3>Jam Buka</h3><p>Sekitar pukul 11.00–12.00 siang sampai habis.</p></section>
-      <section><h3>WhatsApp</h3><p><a href="https://wa.me/6282210298981" target="_blank" rel="noopener">0822 1029 8981</a><br><a href="https://wa.me/6283112025462" target="_blank" rel="noopener">0831 1202 5462</a></p></section>
+      <section><h3>WhatsApp</h3>
+        <p><a href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">0822 1029 8981</a><br><a href="https://wa.me/6283112025462" target="_blank" rel="noopener noreferrer">0831 1202 5462</a></p>
+      </section>
     </div>
-    <div class="copyright container">© AR Fried Chicken — Website proyek PjBL.</div>
   </footer>
 
   <script>
-    var WA_NUMBER = '6282210298981';
-    var MAX_MENU = 6;
-    var rows = document.getElementById('menu-rows');
-    var addBtn = document.getElementById('add-menu');
+    const form = document.getElementById('form-pesanan');
+    const daftar = document.getElementById('daftar-menu');
+    const contohBaris = daftar.querySelector('.row').cloneNode(true);
 
-    function renumber() {
-        var items = rows.querySelectorAll('.menu-item');
-        items.forEach(function (item, i) {
-            var n = i + 1;
-            var select = item.querySelector('select');
-            var qty = item.querySelector('input');
-            var labels = item.querySelectorAll('label');
-            item.querySelector('.menu-label').textContent = 'Menu ' + n;
-            select.id = 'menu-' + n;
-            qty.id = 'jumlah-' + n;
-            labels[0].setAttribute('for', select.id);
-            labels[1].setAttribute('for', qty.id);
-            item.querySelector('.btn-remove').setAttribute('aria-label', 'Hapus menu ' + n);
-        });
-        addBtn.style.display = items.length >= MAX_MENU ? 'none' : '';
+    function rupiah(angka) {
+      return 'Rp' + angka.toLocaleString('id-ID');
     }
 
-    addBtn.addEventListener('click', function () {
-        var items = rows.querySelectorAll('.menu-item');
-        if (items.length >= MAX_MENU) return;
-        var copy = items[0].cloneNode(true);
-        copy.querySelector('select').selectedIndex = 0;
-        copy.querySelector('input').value = '';
-        rows.appendChild(copy);
-        renumber();
-        copy.querySelector('select').focus();
+    function hitungTotal() {
+      let total = 0;
+      daftar.querySelectorAll('.row').forEach(function (baris) {
+        const menu = baris.querySelector('select');
+        const harga = Number(menu.options[menu.selectedIndex].dataset.harga || 0);
+        total += harga * Number(baris.querySelector('input').value);
+      });
+      document.getElementById('total').textContent = rupiah(total);
+      return total;
+    }
+
+    document.getElementById('tambah').addEventListener('click', function () {
+      daftar.appendChild(contohBaris.cloneNode(true));
     });
-    
-    rows.addEventListener('click', function (e) {
-        var btn = e.target.closest('.btn-remove');
-        if (!btn) return;
-        var item = btn.closest('.menu-item');
-        if (rows.querySelectorAll('.menu-item').length === 1) {
-            item.querySelector('select').selectedIndex = 0;
-            item.querySelector('input').value = '';
-        } else {
-            item.remove();
-        }
-        renumber();
+
+    daftar.addEventListener('click', function (e) {
+      if (!e.target.classList.contains('hapus')) return;
+      // minimal harus ada satu baris
+      if (daftar.children.length > 1) {
+        e.target.parentElement.remove();
+      } else {
+        daftar.replaceChildren(contohBaris.cloneNode(true));
+      }
+      hitungTotal();
     });
-    
-    document.getElementById('order-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var f = e.target.elements;
-        var catatan = f.catatan.value.trim();
-        var daftar = [];
-        rows.querySelectorAll('.menu-item').forEach(function (item, i) {
-            daftar.push((i + 1) + '. ' + item.querySelector('select').value + ' x' + item.querySelector('input').value);
-        });
-        var pesan = [
-            'Halo AR Fried Chicken, saya ingin memesan:',
-            '',
-            'Nama: ' + f.nama.value.trim(),
-            'Nomor WhatsApp: ' + f.whatsapp.value.trim(),
-            'Menu:',
-            daftar.join('\n'),
-            'Catatan: ' + (catatan || '-')
-        ].join('\n');
-        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
+
+    daftar.addEventListener('input', hitungTotal);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const pesanan = Array.from(daftar.children).map(function (baris, i) {
+        return (i + 1) + '. ' + baris.querySelector('select').value + ' x' + baris.querySelector('input').value;
+      });
+      const pesan = [
+        'Halo AR Fried Chicken, saya ingin memesan:',
+        '',
+        'Nama: ' + document.getElementById('nama').value.trim(),
+        'Nomor WhatsApp: ' + document.getElementById('telepon').value.trim(),
+        'Pesanan:',
+        pesanan.join('\n'),
+        'Total: ' + rupiah(hitungTotal()),
+        'Catatan: ' + (document.getElementById('catatan').value.trim() || '-')
+      ].join('\n');
+      window.open('https://wa.me/6282210298981?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
     });
-   </script>
+  </script>
 </body>
 </html>

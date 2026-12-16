@@ -1,818 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Daftar menu, harga, paket hemat, dan extra sambal AR Fried Chicken.">
-    <title>Menu dan Harga | AR Fried Chicken</title>
-
-    <style>
-        :root {
-            --red: #b71c1c;
-            --red-dark: #811313;
-            --yellow: #ffdf32;
-            --cream: #fff3c4;
-            --text: #292929;
-            --muted: #666;
-            --border: #d7d7d7;
-            --white: #fff;
-            --max-width: 1180px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.45;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .container {
-            width: min(var(--max-width), calc(100% - 40px));
-            margin: 0 auto;
-        }
-
-        /* NAVBAR */
-        .site-header {
-            background: var(--red);
-            color: var(--white);
-        }
-
-        .navbar {
-            min-height: 58px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 115px;
-            padding: 7px 16px;
-            border-radius: 4px;
-            background: var(--yellow);
-            color: var(--text);
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links a {
-            padding: 8px 10px;
-            border-radius: 4px;
-            text-decoration: none;
-            color: var(--white);
-            font-size: .9rem;
-        }
-
-        .nav-links a:hover,
-        .nav-links a[aria-current="page"] {
-            background: var(--yellow);
-            color: var(--text);
-        }
-
-        .menu-toggle,
-        .menu-toggle-label {
-            display: none;
-        }
-
-        /* JUDUL HALAMAN */
-        .page-heading {
-            background: var(--cream);
-            padding: 9px 0 10px;
-        }
-
-        .page-heading h1 {
-            margin: 0 0 2px;
-            color: var(--red);
-            font-size: 1.25rem;
-            line-height: 1.3;
-        }
-
-        .page-heading p {
-            margin: 0;
-            color: #454545;
-            font-size: .8rem;
-        }
-
-        /* DAFTAR MENU */
-        .section {
-            padding: 22px 0 0;
-        }
-
-        .section h2 {
-            margin: 0 0 7px;
-            font-size: 1.15rem;
-        }
-
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 4px 0 20px;
-        }
-
-        .filter-label {
-            display: inline-block;
-            padding: 5px 11px;
-            border: 1px solid var(--border);
-            border-radius: 3px;
-            background: var(--white);
-            color: var(--text);
-            font-size: .8rem;
-        }
-
-        .filter-label.active {
-            background: var(--red);
-            color: var(--white);
-            border-color: var(--red);
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px 28px;
-        }
-
-        .menu-card {
-            min-width: 0;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--white);
-        }
-
-        .food-art {
-            width: 100%;
-            height: 116px;
-            overflow: hidden;
-            background: #eee;
-        }
-
-        .food-art img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .menu-card-body {
-            padding: 7px 10px 10px;
-            text-align: center;
-        }
-
-        .menu-card h3 {
-            margin: 0 0 5px;
-            font-size: .95rem;
-            line-height: 1.35;
-        }
-
-        .price {
-            margin: 0;
-            color: var(--red);
-            font-size: .9rem;
-        }
-
-        /* PAKET HEMAT */
-        .package-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px 28px;
-        }
-
-        .package-card {
-            display: flex;
-            min-width: 0;
-            min-height: 74px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--white);
-        }
-
-        .package-image {
-            flex: 0 0 70px;
-            width: 70px;
-            background: #eee;
-        }
-
-        .package-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .package-card .menu-card-body {
-            flex: 1;
-            min-width: 0;
-            padding: 7px 9px;
-            text-align: left;
-        }
-
-        .package-card h3 {
-            margin: 0 0 5px;
-            font-size: .82rem;
-        }
-
-        .description {
-            margin: 0 0 4px;
-            color: var(--muted);
-            font-size: .68rem;
-        }
-
-        .package-card .price {
-            font-size: .82rem;
-        }
-
-        /* EXTRA SAMBAL */
-        .sambal-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px 28px;
-        }
-
-        .sambal-card {
-            display: flex;
-            align-items: stretch;
-            min-height: 72px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--white);
-        }
-
-        .sambal-image {
-            flex: 0 0 70px;
-            width: 70px;
-            background: #eee;
-        }
-
-        .sambal-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .sambal-card h3 {
-            display: flex;
-            align-items: center;
-            margin: 0;
-            padding: 8px;
-            font-size: .8rem;
-        }
-
-        /* BAGIAN PEMESANAN */
-        .order-banner {
-            margin-top: 14px;
-            padding: 25px 0;
-            background: var(--red);
-            color: var(--white);
-        }
-
-        .order-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .order-inner h2 {
-            margin: 0;
-            font-size: 1.25rem;
-        }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 42px;
-            padding: 10px 17px;
-            border: 1px solid transparent;
-            border-radius: 4px;
-            text-decoration: none;
-            text-align: center;
-            font-size: .88rem;
-            font-weight: 700;
-        }
-
-        .btn-yellow {
-            background: var(--yellow);
-            color: var(--text);
-        }
-
-        .btn-outline {
-            border-color: var(--white);
-            background: transparent;
-            color: var(--white);
-        }
-
-        .btn:hover {
-            filter: brightness(.95);
-        }
-
-        /* FOOTER */
-        .site-footer {
-            padding: 22px 0 15px;
-            background: var(--red-dark);
-            color: var(--white);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
-        }
-
-        .site-footer h3 {
-            margin: 0 0 8px;
-            color: var(--yellow);
-            font-size: .95rem;
-        }
-
-        .site-footer p {
-            margin: 0;
-            font-size: .82rem;
-            overflow-wrap: anywhere;
-        }
-
-        .site-footer a {
-            text-decoration: none;
-        }
-
-        .site-footer a:hover {
-            text-decoration: underline;
-        }
-
-        .copyright {
-            margin-top: 22px;
-            font-size: .75rem;
-        }
-
-        /* TAMPILAN MOBILE */
-        @media (max-width: 760px) {
-            .container {
-                width: calc(100% - 24px);
-            }
-
-            .navbar {
-                min-height: 48px;
-                position: relative;
-                flex-wrap: wrap;
-                gap: 0;
-                padding: 6px 0;
-            }
-
-            .brand {
-                min-width: 72px;
-                padding: 5px 11px;
-                font-size: 1rem;
-            }
-
-            .menu-toggle-label {
-                display: block;
-                margin-left: auto;
-                padding: 2px 5px;
-                color: var(--white);
-                cursor: pointer;
-                font-size: 1.6rem;
-                line-height: 1;
-            }
-
-            .menu-toggle {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                opacity: 0;
-            }
-
-            .nav-links {
-                display: none;
-                flex: 0 0 100%;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 3px;
-                padding: 8px 0 3px;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 9px 10px;
-            }
-
-            .menu-toggle:checked ~ .nav-links {
-                display: flex;
-            }
-
-            .page-heading {
-                padding: 10px 0;
-            }
-
-            .page-heading h1 {
-                font-size: 1.2rem;
-            }
-
-            .page-heading p {
-                max-width: 320px;
-                font-size: .72rem;
-            }
-
-            .section {
-                padding-top: 13px;
-            }
-
-            .section h2 {
-                margin-bottom: 5px;
-                font-size: 1rem;
-            }
-
-            .filters {
-                gap: 5px;
-                margin: 8px 0 9px;
-            }
-
-            .filter-label {
-                padding: 5px 7px;
-                font-size: .68rem;
-            }
-
-            /* Menu menjadi daftar horizontal di HP */
-            .menu-grid {
-                grid-template-columns: 1fr;
-                gap: 5px;
-            }
-
-            .menu-card {
-                display: flex;
-                align-items: stretch;
-                min-height: 55px;
-                border-radius: 0;
-                box-shadow: none;
-            }
-
-            .food-art {
-                flex: 0 0 62px;
-                width: 62px;
-                height: auto;
-                min-height: 55px;
-            }
-
-            .menu-card-body {
-                display: flex;
-                flex: 1;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                padding: 5px 10px;
-                text-align: left;
-            }
-
-            .menu-card h3 {
-                margin-bottom: 2px;
-                font-size: .78rem;
-            }
-
-            .price {
-                font-size: .75rem;
-            }
-
-            .package-grid {
-                grid-template-columns: 1fr;
-                gap: 5px;
-            }
-
-            .package-card {
-                min-height: 59px;
-                border-radius: 0;
-            }
-
-            .package-image {
-                flex-basis: 62px;
-                width: 62px;
-                min-height: 59px;
-            }
-
-            .package-card .menu-card-body {
-                padding: 5px 9px;
-            }
-
-            .package-card h3 {
-                margin-bottom: 2px;
-                font-size: .72rem;
-            }
-
-            .description {
-                margin-bottom: 2px;
-                font-size: .61rem;
-            }
-
-            .package-card .price {
-                font-size: .7rem;
-            }
-
-            .sambal-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 5px;
-            }
-
-            .sambal-card {
-                min-height: 48px;
-            }
-
-            .sambal-image {
-                flex-basis: 40px;
-                width: 40px;
-                min-height: 48px;
-            }
-
-            .sambal-card h3 {
-                padding: 5px;
-                font-size: .62rem;
-            }
-
-            .order-banner {
-                margin-top: 9px;
-                padding: 13px 0;
-            }
-
-            .order-inner {
-                align-items: stretch;
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .order-inner h2 {
-                font-size: 1rem;
-            }
-
-            .button-row {
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .btn {
-                width: 100%;
-                min-height: 38px;
-                padding: 8px 10px;
-                font-size: .75rem;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 13px;
-            }
-
-            .site-footer {
-                padding: 13px 0 12px;
-            }
-
-            .site-footer h3 {
-                margin-bottom: 4px;
-                font-size: .78rem;
-            }
-
-            .site-footer p {
-                font-size: .68rem;
-            }
-
-            .copyright {
-                margin-top: 15px;
-                font-size: .65rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar menu, harga, paket hemat, dan extra sambal.">
+  <title>Menu dan Harga | AR Fried Chicken</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Navigasi utama">
-            <a class="brand" href="index.html" aria-label="AR Fried Chicken - Beranda">LOGO</a>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="index.html"><span>AR</span> Fried Chicken</a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html" aria-current="page">Menu dan Harga</a>
+        <a href="pemesanan.html">Pemesanan dan Kontak</a>
+      </div>
+    </nav>
+  </header>
 
-            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Buka navigasi">
-            <label class="menu-toggle-label" for="menu-toggle" aria-label="Tampilkan navigasi">☰</label>
+  <main>
+    <section class="cream">
+      <div class="container">
+        <h1>Menu dan Harga</h1>
+        <p>Crispy, geprek, saus kocak, paket, dan extra sambal.</p>
+      </div>
+    </section>
 
-            <div class="nav-links">
-                <a href="index.html">Beranda</a>
-                <a href="menu.html" aria-current="page">Menu dan Harga</a>
-                <a href="pemesanan.html">Pemesanan dan Kontak</a>
-            </div>
-        </nav>
-    </header>
+    <div class="section container">
+      <div class="filters"><button type="button" class="btn active" data-filter="semua">Semua</button><button type="button" class="btn" data-filter="crispy">Crispy</button><button type="button" class="btn" data-filter="geprek">Geprek</button><button type="button" class="btn" data-filter="kocak">Saus Kocak</button></div>
 
-    <main>
-        <section class="page-heading">
-            <div class="container">
-                <h1>Menu dan Harga</h1>
-                <p>Crispy, geprek, saus kocak, paket, dan extra sambal</p>
-            </div>
-        </section>
-
-        <section class="section container" aria-label="Daftar menu">
-            <div class="filters" aria-label="Kategori menu">
-                <span class="filter-label active">Semua</span>
-                <span class="filter-label">Crispy</span>
-                <span class="filter-label">Geprek</span>
-                <span class="filter-label">Saus kocak</span>
-            </div>
-
-            <div class="menu-grid">
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Crispy.jpeg" alt="Ayam crispy">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam crispy</h3>
-                        <p class="price">Rp8.000</p>
-                    </div>
-                </article>
-
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Crispy + Nasi.jpeg" alt="Ayam crispy dengan nasi">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam crispy + nasi</h3>
-                        <p class="price">Rp12.000</p>
-                    </div>
-                </article>
-
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Geprek.jpeg" alt="Ayam geprek">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam geprek</h3>
-                        <p class="price">Rp11.000</p>
-                    </div>
-                </article>
-
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Geprek + Nasi.jpeg" alt="Ayam geprek dengan nasi">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam geprek + nasi</h3>
-                        <p class="price">Rp15.000</p>
-                    </div>
-                </article>
-
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Saus Kocak.jpeg" alt="Ayam saus kocak">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam saus kocak</h3>
-                        <p class="price">Rp11.000</p>
-                    </div>
-                </article>
-
-                <article class="menu-card">
-                    <div class="food-art">
-                        <img src="images/Ayam Saus Kocak + Nasi.jpeg" alt="Ayam saus kocak dengan nasi">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Ayam saus kocak + nasi</h3>
-                        <p class="price">Rp15.000</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section container" aria-labelledby="paket-hemat">
-            <h2 id="paket-hemat">Paket (ayam + nasi + sirup oren)</h2>
-
-            <div class="package-grid">
-                <article class="package-card">
-                    <div class="package-image">
-                        <img src="images/Paket Crispy.jpeg" alt="Paket crispy">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Paket crispy</h3>
-                        <p class="description">Ayam + nasi + sirup oren</p>
-                        <p class="price">Rp15.000</p>
-                    </div>
-                </article>
-
-                <article class="package-card">
-                    <div class="package-image">
-                        <img src="images/Paket Geprek.jpeg" alt="Paket geprek">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Paket geprek</h3>
-                        <p class="description">Ayam + nasi + sirup oren</p>
-                        <p class="price">Rp18.000</p>
-                    </div>
-                </article>
-
-                <article class="package-card">
-                    <div class="package-image">
-                        <img src="images/Paket Saus Kocak.jpeg" alt="Paket saus kocak">
-                    </div>
-                    <div class="menu-card-body">
-                        <h3>Paket saus kocak</h3>
-                        <p class="description">Ayam + nasi + sirup oren</p>
-                        <p class="price">Rp18.000</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section container" aria-labelledby="extra-sambal">
-            <h2 id="extra-sambal">Extra sambal (Rp3.000)</h2>
-
-            <div class="sambal-grid">
-                <article class="sambal-card">
-                    <div class="sambal-image">
-                        <img src="images/Sambal Bawang.jpeg" alt="Sambal bawang">
-                    </div>
-                    <h3>Sambal bawang</h3>
-                </article>
-
-                <article class="sambal-card">
-                    <div class="sambal-image">
-                        <img src="images/Saus Kocak.jpeg" alt="Saus kocak">
-                    </div>
-                    <h3>Saus kocak</h3>
-                </article>
-
-                <article class="sambal-card">
-                    <div class="sambal-image">
-                        <img src="images/Saus Keju.jpeg" alt="Saus keju">
-                    </div>
-                    <h3>Saus keju</h3>
-                </article>
-            </div>
-        </section>
-
-        <section class="order-banner">
-            <div class="order-inner container">
-                <h2>Mau pesan sekarang?</h2>
-                <div class="button-row">
-                    <a class="btn btn-yellow"
-                       href="https://wa.me/6282210298981"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Pesan via WhatsApp
-                    </a>
-
-                    <a class="btn btn-outline" href="pemesanan.html">
-                        Pesan via GoFood
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-grid container">
-            <section>
-                <h3>Alamat</h3>
-                <p>Batu 8 Atas, seberang Mixue,<br>depan Laundrygate</p>
-            </section>
-
-            <section>
-                <h3>Jam buka</h3>
-                <p>Sekitar jam 11–12 siang<br>sampai habis</p>
-            </section>
-
-            <section>
-                <h3>WhatsApp</h3>
-                <p>
-                    <a href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">0822 1029 8981</a><br>
-                    <a href="https://wa.me/6283112025462" target="_blank" rel="noopener noreferrer">0831 1202 5462</a>
-                </p>
-            </section>
+      <section class="section ayam">
+        <h2>Ayam</h2>
+        <div class="grid">
+        <article class="card" data-kategori="crispy">
+          <img src="images/Ayam Crispy.jpeg" alt="Ayam Crispy">
+          <h3>Ayam Crispy</h3>
+          <p class="price">Rp8.000</p>
+        </article>
+        <article class="card" data-kategori="crispy">
+          <img src="images/Ayam Crispy + Nasi.jpeg" alt="Ayam Crispy + Nasi">
+          <h3>Ayam Crispy + Nasi</h3>
+          <p class="price">Rp12.000</p>
+        </article>
+        <article class="card" data-kategori="geprek">
+          <img src="images/Ayam Geprek.jpeg" alt="Ayam Geprek">
+          <h3>Ayam Geprek</h3>
+          <p class="price">Rp11.000</p>
+        </article>
+        <article class="card" data-kategori="geprek">
+          <img src="images/Ayam Geprek + Nasi.jpeg" alt="Ayam Geprek + Nasi">
+          <h3>Ayam Geprek + Nasi</h3>
+          <p class="price">Rp15.000</p>
+        </article>
+        <article class="card" data-kategori="kocak">
+          <img src="images/Ayam Saus Kocak.jpeg" alt="Ayam Saus Kocak">
+          <h3>Ayam Saus Kocak</h3>
+          <p class="price">Rp11.000</p>
+        </article>
+        <article class="card" data-kategori="kocak">
+          <img src="images/Ayam Saus Kocak + Nasi.jpeg" alt="Ayam Saus Kocak + Nasi">
+          <h3>Ayam Saus Kocak + Nasi</h3>
+          <p class="price">Rp15.000</p>
+        </article>
         </div>
+      </section>
+      <section class="section paket">
+        <h2>Paket (ayam + nasi + sirup oren)</h2>
+        <div class="grid">
+        <article class="card" data-kategori="crispy">
+          <img src="images/Paket Crispy.jpeg" alt="Paket Crispy">
+          <h3>Paket Crispy</h3>
+          <p class="price">Rp15.000</p>
+        </article>
+        <article class="card" data-kategori="geprek">
+          <img src="images/Paket Geprek.jpeg" alt="Paket Geprek">
+          <h3>Paket Geprek</h3>
+          <p class="price">Rp18.000</p>
+        </article>
+        <article class="card" data-kategori="kocak">
+          <img src="images/Paket Saus Kocak.jpeg" alt="Paket Saus Kocak">
+          <h3>Paket Saus Kocak</h3>
+          <p class="price">Rp18.000</p>
+        </article>
+        </div>
+      </section>
+      <section class="section sambal">
+        <h2>Extra Sambal</h2>
+        <div class="grid">
+        <article class="card" data-kategori="">
+          <img src="images/Sambal Bawang.jpeg" alt="Sambal Bawang">
+          <h3>Sambal Bawang</h3>
+          <p class="price">Rp3.000</p>
+        </article>
+        <article class="card" data-kategori="">
+          <img src="images/Saus Kocak.jpeg" alt="Saus Kocak">
+          <h3>Saus Kocak</h3>
+          <p class="price">Rp3.000</p>
+        </article>
+        <article class="card" data-kategori="">
+          <img src="images/Saus Keju.jpeg" alt="Saus Keju">
+          <h3>Saus Keju</h3>
+          <p class="price">Rp3.000</p>
+        </article>
+        </div>
+      </section>
+    </div>
 
-        <div class="copyright container">AR Fried Chicken</div>
-    </footer>
+    <section class="banner">
+      <div class="container">
+        <h2>Mau pesan sekarang?</h2>
+        <div class="actions"><a class="btn btn-yellow" href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a><a class="btn" href="pemesanan.html">Isi Form Pesanan</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid container">
+      <section><h3>Alamat</h3><p>Batu 8 Atas, seberang Mixue, depan Laundrygate.</p></section>
+      <section><h3>Jam Buka</h3><p>Sekitar pukul 11.00–12.00 siang sampai habis.</p></section>
+      <section><h3>WhatsApp</h3>
+        <p><a href="https://wa.me/6282210298981" target="_blank" rel="noopener noreferrer">0822 1029 8981</a><br><a href="https://wa.me/6283112025462" target="_blank" rel="noopener noreferrer">0831 1202 5462</a></p>
+      </section>
+    </div>
+  </footer>
+
+  <script>
+    const tombol = document.querySelectorAll('[data-filter]');
+    const kartu = document.querySelectorAll('.card');
+
+    tombol.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const pilihan = btn.dataset.filter;
+        tombol.forEach(function (t) { t.classList.toggle('active', t === btn); });
+        kartu.forEach(function (k) {
+          k.hidden = pilihan !== 'semua' && k.dataset.kategori !== pilihan;
+        });
+        // sembunyikan bagian yang tidak punya kartu (contoh: Extra Sambal)
+        document.querySelectorAll('section.section').forEach(function (s) {
+          s.hidden = !s.querySelector('.card:not([hidden])');
+        });
+      });
+    });
+  </script>
 </body>
 </html>
