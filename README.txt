@@ -13,7 +13,6 @@ Cara menjalankan:
 4. Klik navigasi untuk mencoba pindah halaman.
 
 Catatan:
-- CSS sengaja diletakkan di dalam tag <style> pada setiap HTML karena arahan tugas menyebut CSS internal.
 - Tautan WhatsApp menggunakan nomor yang tampak pada banner; konfirmasi nomor aktif sebelum publikasi.
 - URL GoFood resmi belum tersedia, jadi jangan menambahkan tautan toko GoFood yang belum dikonfirmasi.
 - Anggota jobdesk 7 perlu membuat pemesanan.html, lalu memastikan navbar dan footer konsisten.
